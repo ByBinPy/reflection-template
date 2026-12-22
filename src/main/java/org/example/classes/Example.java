@@ -1,6 +1,9 @@
 package org.example.classes;
 
-public class Example {
+import org.example.annotations.Generatable;
+
+@Generatable
+public class Example extends AbstractExample {
     int i;
 
     public Example(int i) {
@@ -10,5 +13,10 @@ public class Example {
     @Override
     public String toString() {
         return "Example(" + i + ")";
+    }
+
+    @Override
+    protected void print() {
+        System.out.println(i);
     }
 }

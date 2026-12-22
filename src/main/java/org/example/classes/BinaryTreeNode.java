@@ -1,8 +1,12 @@
 package org.example.classes;
 
+import org.example.annotations.GeneratableWithDepth;
+
 public class BinaryTreeNode {
-    private Integer data;
+    private final Integer data;
+    @GeneratableWithDepth(generationDepth = 2)
     private BinaryTreeNode left;
+    @GeneratableWithDepth(generationDepth = 3)
     private BinaryTreeNode right;
 
     public BinaryTreeNode(Integer data, BinaryTreeNode left, BinaryTreeNode right) {
