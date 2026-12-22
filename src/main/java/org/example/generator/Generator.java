@@ -43,7 +43,6 @@ public class Generator {
     private final Random randPrimitiveGenerator = new Random(INIT_SEED);
 
     public Object generateValueOfType(Class<?> clazz) {
-
         try {
             if (clazz.isInstance(STRING_SIGNATURE)) {
                 return generateStringValue();
@@ -82,7 +81,7 @@ public class Generator {
         return randomStringBuilder.toString();
     }
 
-    public <T> Optional<Object> generatePrimitiveWrapperValue(Class<T> clazz) {
+    private <T> Optional<Object> generatePrimitiveWrapperValue(Class<T> clazz) {
         return ofNullable(generateWrapper(clazz, boolean.class, BOOLEAN_WRAP_SIGNATURE))
                 .or(() -> ofNullable(generateWrapper(clazz, char.class, CHAR_WRAP_SIGNATURE)))
                 .or(() -> ofNullable(generateWrapper(clazz, byte.class, BYTE_WRAP_SIGNATURE)))

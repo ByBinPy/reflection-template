@@ -8,6 +8,9 @@ import java.lang.annotation.Target;
 @Target({ElementType.FIELD, ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Generatable {
+    // TODO: запретить использовать с примением на тип
+
+    // TODO: отправить с тестами и правкой сверху
     int generationDepth() default 1;
 }
 

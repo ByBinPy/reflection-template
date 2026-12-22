@@ -16,7 +16,7 @@ public class Example extends AbstractExample {
     }
 
     @Override
-    void print() {
+    protected void print() {
         System.out.println(i);
     }
 }
