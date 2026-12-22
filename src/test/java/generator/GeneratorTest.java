@@ -1,6 +1,7 @@
 package generator;
 
 import org.example.annotations.Generatable;
+import org.example.annotations.GeneratableWithDepth;
 import org.example.classes.AbstractExample;
 import org.example.classes.Shape;
 import org.example.generator.Generator;
@@ -8,6 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GeneratorTest {
@@ -133,13 +135,14 @@ class GeneratorTest {
     @Test
     void testGenerateInterface() {
         var result = generator.generateValueOfType(Shape.class);
-        assertEquals(Shape.class, result.getClass());
+
+        assertInstanceOf(Shape.class, result);
     }
 
 
     @Generatable
     private static class InnerClassFotTests extends AbstractExample implements Shape {
-        @Generatable(generationDepth = 67)
+        @GeneratableWithDepth(generationDepth = 67)
         public String stringField;
 
         @Override

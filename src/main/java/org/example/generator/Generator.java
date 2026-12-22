@@ -1,6 +1,7 @@
 package org.example.generator;
 
 import org.example.annotations.Generatable;
+import org.example.annotations.GeneratableWithDepth;
 import org.example.exceptions.GenerationException;
 
 import java.lang.reflect.Constructor;
@@ -115,7 +116,7 @@ public class Generator {
 
     public Object generateValueOfField(Field field) {
         Class<?> fieldType = field.getType();
-        Generatable generationMetaInfo = field.getAnnotation(Generatable.class);
+        GeneratableWithDepth generationMetaInfo = field.getAnnotation(GeneratableWithDepth.class);
         int generationDepth = isNull(generationMetaInfo) ? DEFAULT_GENERATION_DEPTH : generationMetaInfo.generationDepth();
         try {
             if (fieldType.isArray()) {
@@ -166,7 +167,7 @@ public class Generator {
                                                     .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
         for (Field recursiveField : recursiveRefs) {
-            Generatable generationMetaInfo = recursiveField.getAnnotation(Generatable.class);
+            GeneratableWithDepth generationMetaInfo = recursiveField.getAnnotation(GeneratableWithDepth.class);
             Object recursiveVal = generateRecursiveField(recursiveField.getType(), generationMetaInfo.generationDepth(), INIT_DEPTH);
             generatedFields.put(recursiveField.getName(), recursiveVal);
 
@@ -222,8 +223,10 @@ public class Generator {
                                                 List<Class<?>> annotatedClasses) throws InvocationTargetException, InstantiationException,
             IllegalAccessException {
         List<Class<?>> implementors = annotatedClasses.stream()
-                                                      .filter(clazz -> clazz.isAssignableFrom(interfaceClazz) && !clazz.isInterface())
-                                                      .toList();
+                .filter(interfaceClazz::isAssignableFrom)
+                .filter(clazz -> !clazz.isInterface())
+                .filter(clazz -> !isAbstract(clazz.getModifiers()))
+                .toList();
         if (implementors.isEmpty()) {
             throw new GenerationException("Cannot generate interface %s without implementors in base dir".formatted(interfaceClazz));
         }
@@ -247,7 +250,7 @@ public class Generator {
     }
 
     private Object generateArrayValues(Class<?> arrayClazz) {
-        Generatable generationMetaInfo = arrayClazz.getAnnotation(Generatable.class);
+        GeneratableWithDepth generationMetaInfo = arrayClazz.getAnnotation(GeneratableWithDepth.class);
         int generationDepth = isNull(generationMetaInfo) ? DEFAULT_GENERATION_DEPTH : generationMetaInfo.generationDepth();
         return generateArrayValues(arrayClazz.componentType(), generationDepth);
     }

@@ -1,7 +1,7 @@
 package org.example;
 
 
-import org.example.annotations.Generatable;
+import org.example.annotations.GeneratableWithDepth;
 import org.example.classes.AbstractExample;
 import org.example.generator.Generator;
 
@@ -9,8 +9,8 @@ import java.util.Map;
 
 public class GenerateExample {
 
-    @Generatable(generationDepth = 4)
-    private static Map<String, Object> types = Map.of();
+    @GeneratableWithDepth(generationDepth = 4)
+    private static final Map<String, Object> types = Map.of();
 
     public static void main(String[] args) {
         var gen = new Generator();
